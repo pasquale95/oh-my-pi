@@ -1,0 +1,6 @@
+# Send only what `Dockerfile.release` copies.
+*
+!LICENSE
+!packages/natives/THIRD-PARTY-NOTICES.txt
+!packages/coding-agent/binaries/omp-linux-x64
+!packages/coding-agent/binaries/omp-linux-arm64

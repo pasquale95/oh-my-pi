@@ -4,6 +4,7 @@
 
 ### Added
 
+- Each release is also published as a Docker image for Linux x64 and arm64, so you can run omp in a container: `ghcr.io/can1357/oh-my-pi:<version>`.
 - Extensions can call `ctx.canStartTurn()` before sending a message that starts a turn, to avoid interrupting you: it is false while omp is busy in any way, and while you have an unsent draft, an open dialog, plan mode on, a running `!` command, or have just pressed Esc; `ignore` skips any of these
 
 ### Changed

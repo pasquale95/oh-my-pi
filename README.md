@@ -91,6 +91,18 @@ Both the release and source flakes expose `packages.<system>.omp`, `overlays.def
 }
 ```
 
+**Docker**
+
+```sh
+# Run omp in a container that sees only the current directory
+docker run --rm -it --user "$(id -u):$(id -g)" \
+  -v "$PWD":/work -v omp-home:/home/omp \
+  -e ANTHROPIC_API_KEY \
+  ghcr.io/can1357/oh-my-pi:<version>
+```
+
+Replace `<version>` with a [release](https://github.com/can1357/oh-my-pi/releases) number without the `v`; there is no `latest` tag. The `omp-home` volume keeps settings, credentials, and sessions between runs. The image has git, curl, and an SSH client; use it as a base image to add your project's tools.
+
 **Windows (PowerShell)**
 
 ```powershell

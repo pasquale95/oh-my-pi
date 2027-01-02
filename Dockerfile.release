@@ -1,0 +1,28 @@
+# syntax=docker/dockerfile:1
+# The published omp image: Debian plus the prebuilt Linux release binary.
+# The root `Dockerfile` builds omp from source instead.
+#
+# Put omp-linux-x64 and/or omp-linux-arm64 in packages/coding-agent/binaries/, then:
+#     docker build -f Dockerfile.release -t omp .
+
+FROM debian:trixie-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl git openssh-client tini \
+    && rm -rf /var/lib/apt/lists/*
+
+# Any uid can write to this home, so `--user "$(id -u):$(id -g)"` works and
+# files created in a mounted project belong to the host user.
+ENV HOME=/home/omp
+RUN mkdir -m 1777 /home/omp /work
+
+COPY LICENSE packages/natives/THIRD-PARTY-NOTICES.txt /usr/share/doc/omp/
+
+# Docker says amd64 where the release binaries say x64.
+ARG TARGETARCH
+RUN --mount=type=bind,source=packages/coding-agent/binaries,target=/binaries \
+    install -m 755 "/binaries/omp-linux-$(echo "$TARGETARCH" | sed s/amd64/x64/)" /usr/local/bin/omp
+
+USER 1000:1000
+WORKDIR /work
+ENTRYPOINT ["/usr/bin/tini", "--", "omp"]
