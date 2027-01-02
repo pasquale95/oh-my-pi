@@ -101,7 +101,7 @@ docker run --rm -it --user "$(id -u):$(id -g)" \
   ghcr.io/can1357/oh-my-pi:<version>
 ```
 
-Replace `<version>` with a [release](https://github.com/can1357/oh-my-pi/releases) number without the `v`; there is no `latest` tag. The `omp-home` volume keeps settings, credentials, and sessions between runs. The image has git, curl, and an SSH client; use it as a base image to add your project's tools.
+Replace `<version>` with one of the [published image tags](https://github.com/can1357/oh-my-pi/pkgs/container/oh-my-pi); there is no `latest` tag, and releases made before the image was introduced have none. The `omp-home` volume keeps settings, credentials, and sessions between runs. The image has git, curl, and an SSH client; use it as a base image to add your project's tools. SSH, including Git over SSH, works only as the image's default user (uid 1000): with `--user` and another uid it fails with `No user exists for uid`.
 
 **Windows (PowerShell)**
 

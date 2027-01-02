@@ -16,6 +16,9 @@ RUN apt-get update \
 ENV HOME=/home/omp
 RUN mkdir -m 1777 /home/omp /work
 
+# ssh refuses to run for a uid without a passwd entry.
+RUN useradd --uid 1000 --no-create-home --home-dir /home/omp --shell /bin/bash omp
+
 COPY LICENSE packages/natives/THIRD-PARTY-NOTICES.txt /usr/share/doc/omp/
 
 # Docker says amd64 where the release binaries say x64.
